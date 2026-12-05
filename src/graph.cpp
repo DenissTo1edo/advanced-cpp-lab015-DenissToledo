@@ -34,9 +34,8 @@ bool Graph::addVertex(const Vertex& vertex) {
 }
 
 bool Graph::addEdge(const Vertex& from, const Vertex& to, int weight) {
-    if (!containsVertex(from) || !containsVertex(to)) {
-        return false;
-    }
+    addVertex(from);
+    addVertex(to);
 
     auto& neighbors = adjacency_.at(from);
     if (std::find(neighbors.begin(), neighbors.end(), to) != neighbors.end()) {
