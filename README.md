@@ -16,5 +16,18 @@ Students must implement:
 - path detection and shortest path computation;
 - an analysis of traversal and graph complexity.
 
-## Important note
-The starter project intentionally leaves the core graph logic unimplemented so students must complete the actual graph algorithms and verify behavior with tests.
+## Implementation status
+The graph operations and traversals are implemented in `src/graph.cpp`.
+
+## Graph representation
+The graph stores one adjacency-list entry per vertex. This is memory efficient for sparse graphs because it stores vertices and their outgoing edges rather than a full V × V matrix.
+
+## Complexity
+- Vertex insertion and lookup: average O(1)
+- Edge insertion/removal: average O(1) lookup plus O(degree(v)) adjacency-list search
+- `bfs` and `dfs`: O(V + E)
+- Path detection: O(V + E)
+- Dijkstra-style shortest path: O(V² + E) in this implementation
+- Space: O(V + E)
+
+`bfs` explores neighbors level by level, while `dfs` explores one branch before backtracking. For weighted shortest paths, Dijkstra's algorithm uses edge weights; for unweighted reachability, `hasPath` only asks whether a route exists.
